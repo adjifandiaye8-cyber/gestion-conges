@@ -5,6 +5,7 @@ use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 
 class JourFerie extends Model {
+    protected $table = 'jours_feries';
     protected $fillable = ['date','designation','type','annee'];
     protected $casts = ['date' => 'date'];
 
