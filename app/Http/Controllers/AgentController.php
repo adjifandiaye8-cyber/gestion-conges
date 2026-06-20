@@ -94,4 +94,10 @@ class AgentController extends Controller {
             ]);
         return response()->json($agents);
     }
+
+    public function historique(Agent $agent) {
+    $conges   = $agent->conges()->orderByDesc('annee')->orderByDesc('date_cessation_service')->get();
+    $absences = $agent->absences()->orderByDesc('annee')->orderByDesc('date_absence')->get();
+    return view('agents.historique', compact('agent','conges','absences'));
+}
 }

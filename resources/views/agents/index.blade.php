@@ -1,8 +1,10 @@
 @extends('layouts.app')
 @section('title', 'Agents')
 @section('topbar-actions')
+    @if(auth()->user()->isAdmin())
     <a href="{{ route('agents.create') }}" class="btn btn-primary btn-sm">
         <i class="bi bi-plus-lg me-1"></i>Ajouter un agent</a>
+    @endif
 @endsection
 
 @section('content')
@@ -58,8 +60,10 @@
                     <td>
                         <a href="{{ route('agents.show', $agent) }}" class="btn btn-sm btn-outline-primary">
                             <i class="bi bi-eye"></i></a>
+                        @if(auth()->user()->isAdmin())
                         <a href="{{ route('agents.edit', $agent) }}" class="btn btn-sm btn-outline-secondary">
                             <i class="bi bi-pencil"></i></a>
+                        @endif
                     </td>
                 </tr>
                 @empty

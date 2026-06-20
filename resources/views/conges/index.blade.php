@@ -68,7 +68,7 @@
                         </span>
                     </td>
                     <td>
-                        @if($c->statut == 'en_attente')
+                        @if(auth()->user()->isAdmin() && $c->statut == 'en_attente')
                         <form method="POST" action="{{ route('conges.approuver', $c) }}" class="d-inline">
                             @csrf
                             <button class="btn btn-sm btn-success" title="Approuver">
@@ -80,12 +80,14 @@
                                 <i class="bi bi-x"></i></button>
                         </form>
                         @endif
+                        @if(auth()->user()->isAdmin())
                         <form method="POST" action="{{ route('conges.destroy', $c) }}" class="d-inline"
                             onsubmit="return confirm('Supprimer ce congé ?')">
                             @csrf @method('DELETE')
                             <button class="btn btn-sm btn-outline-danger">
                                 <i class="bi bi-trash"></i></button>
                         </form>
+                        @endif
                     </td>
                 </tr>
                 @empty

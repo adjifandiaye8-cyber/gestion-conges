@@ -2,8 +2,12 @@
 @section('title', 'Dossier agent')
 
 @section('topbar-actions')
-    <a href="{{ route('agents.edit', $agent) }}" class="btn btn-outline-secondary btn-sm me-2">
-        <i class="bi bi-pencil me-1"></i>Modifier</a>
+    <a href="{{ route('agents.historique', $agent) }}" class="btn btn-secondary btn-sm me-2">
+        <i class="bi bi-clock-history me-1"></i>Historique complet</a>
+    @if(auth()->user()->isAdmin())
+        <a href="{{ route('agents.edit', $agent) }}" class="btn btn-outline-secondary btn-sm me-2">
+            <i class="bi bi-pencil me-1"></i>Modifier</a>
+    @endif
     <a href="{{ route('conges.create', ['agent_id' => $agent->id]) }}" class="btn btn-primary btn-sm me-2">
         <i class="bi bi-calendar-plus me-1"></i>Nouveau congé</a>
     <a href="{{ route('absences.create', ['agent_id' => $agent->id]) }}" class="btn btn-warning btn-sm">
@@ -75,7 +79,10 @@
             <thead class="table-light">
                 <tr>
                     <th>Type</th><th>Jours</th><th>Cessation</th>
-                    <th>Reprise</th><th>Statut</th><th>Actions</th>
+                    <th>Reprise</th><th>Statut</th>
+                    @if(auth()->user()->isAdmin())
+                        <th>Actions</th>
+                    @endif
                 </tr>
             </thead>
             <tbody>
@@ -85,7 +92,12 @@
                     <td>{{ $c->jours_ouvrables_demandes }} j</td>
                     <td>{{ $c->date_cessation_service->format('d/m/Y') }}</td>
                     <td>{{ $c->date_reprise_service->format('d/m/Y') }}</td>
-                    <td><span class="badge bg-{{ $c->statut_badge['class'] }}">{{ $c->statut_badge['label'] }}</span></td>
+                    <td>
+                        <span class="badge bg-{{ $c->statut_badge['class'] }}">
+                            {{ $c->statut_badge['label'] }}
+                        </span>
+                    </td>
+                    @if(auth()->user()->isAdmin())
                     <td>
                         @if($c->statut == 'en_attente')
                         <form method="POST" action="{{ route('conges.approuver', $c) }}" class="d-inline">
@@ -103,9 +115,10 @@
                             <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
                         </form>
                     </td>
+                    @endif
                 </tr>
                 @empty
-                <tr><td colspan="6" class="text-center text-muted py-3">Aucun congé cette année</td></tr>
+                <tr><td colspan="{{ auth()->user()->isAdmin() ? 6 : 5 }}" class="text-center text-muted py-3">Aucun congé cette année</td></tr>
                 @endforelse
             </tbody>
         </table>
@@ -124,7 +137,10 @@
             <thead class="table-light">
                 <tr>
                     <th>Date</th><th>Jours</th><th>Type</th>
-                    <th>Référence</th><th>Déduite</th><th>Actions</th>
+                    <th>Référence</th><th>Déduite</th>
+                    @if(auth()->user()->isAdmin())
+                        <th>Actions</th>
+                    @endif
                 </tr>
             </thead>
             <tbody>
@@ -139,6 +155,7 @@
                             {{ $a->deductible ? 'Oui' : 'Non' }}
                         </span>
                     </td>
+                    @if(auth()->user()->isAdmin())
                     <td>
                         <form method="POST" action="{{ route('absences.destroy', $a) }}" class="d-inline"
                             onsubmit="return confirm('Supprimer cette absence ?')">
@@ -146,9 +163,10 @@
                             <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
                         </form>
                     </td>
+                    @endif
                 </tr>
                 @empty
-                <tr><td colspan="6" class="text-center text-muted py-3">Aucune absence cette année</td></tr>
+                <tr><td colspan="{{ auth()->user()->isAdmin() ? 6 : 5 }}" class="text-center text-muted py-3">Aucune absence cette année</td></tr>
                 @endforelse
             </tbody>
         </table>
